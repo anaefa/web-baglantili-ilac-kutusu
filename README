@@ -1,0 +1,37 @@
+ DENEYAP KART  -  3 BÖLMELİ İLAÇ KUTUSU  (web bildirimi)
+  DS3231 RTC + AT24C32 EEPROM + 20x4 I2C LCD + 3x4 KEYPAD + BUZZER + Wi-Fi
+
+  Her bölme için 0-9 arası alarm sayısı ve saatleri keypad'den ayarlanır.
+  Ayarlar RTC modülündeki AT24C32 EEPROM'a kaydedilir (elektrik gidince silinmez).
+  İlaç saati gelince:
+    - buzzer çalar (1. bölme = 1 bip, 2. bölme = 2 bip, 3. bölme = 3 bip)
+    - LCD hangi bölme olduğunu gösterir
+    - WEB SAYFASINA bildirim gider (telefon / bilgisayar tarayıcısında açık sayfa)
+
+  BAĞLANTI
+    LCD    : SDA -> SDA,  SCL -> SCL,  VCC -> 3V3,  GND -> GND      (Wire)
+    RTC    : SDA -> D4,   SCL -> SCK,  VCC -> 3V3,  GND -> GND      (Wire1)
+             (AT24C32 aynı modülün üzerindedir, ayrı bağlantı gerekmez)
+    Keypad : (soldan sağa 7 uç) 1:D0  2:D1  3:D8  4:D9  5:D15  6:D14  7:D13
+    Buzzer : (+) -> D12, (-) -> GND   (kendi kendine ses çıkaran "aktif" buzzer)
+  TX ve RX pinlerini BOŞ bırak.
+
+  KULLANIM
+    Ana ekranda   * : menü
+    Menü          1,2,3 : bölme ayarı   4 : saat/tarih   5 : buzzer testi
+    Alarm çalarken  # : aldım   * : 5 dakika ertele
+    Giriş sırasında # : onayla   * : sil (boşsa geri / iptal)
+
+  WEB SAYFASI
+    Açılışta LCD'de adres görünür. Wi-Fi bilgisi yazılmazsa kutu kendi ağını açar:
+      Ağ adı : IlacKutusu    Şifre : 12345678    Adres : http://192.168.4.1
+    Evdeki Wi-Fi'ye bağlamak için WIFI_SSID ve WIFI_SIFRE satırlarını doldur
+    (ESP32 sadece 2.4 GHz ağlara bağlanır). Bağlanınca adres LCD'de görünür,
+    ayrıca  http://ilackutusu.local  adresiyle de açılır.
+
+  TELEFONA BİLDİRİM (ntfy.sh)
+    Kutu internetli bir Wi-Fi'ye (ev modemi / telefon hotspot'u) bağlıyken olaylar
+    ntfy.sh üzerinden telefona gider. NTFY_KONU satırını kendi gizli konu adınla değiştir.
+
+  Kütüphaneler: RTClib (Adafruit), LiquidCrystal I2C (Frank de Brabander),
+                Keypad (Mark Stanley, Alexander Brevig)
